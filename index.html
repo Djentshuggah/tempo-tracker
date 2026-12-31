@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+    <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0d0e10">
+    <meta name="description" content="Log your workouts, track your weekly goal, and review your training history with Tempo.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Tempo">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Tempo · Workout tracker</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./assets/icon-192.png">
+    <link rel="apple-touch-icon" href="./assets/icon-192.png">
+    <link rel="stylesheet" href="./src/styles.css">
+  </head>
+  <body class="sealed" spellcheck="false">
+    <div id="gate" class="wrap">Opening encrypted storage…</div>
+    <div id="status" class="wrap" role="status"></div>
+    <header class="topbar">
+      <div class="wrap bar-inner">
+        <button class="brand" data-action="home" aria-label="Tempo, go to this week">
+          <svg aria-hidden="true" viewBox="72 136 374 240" fill="currentColor">
+            <path d="M75 372 172 140h79L154 372zm108 0 97-232h79l-97 232zm108 0 72-173h79l-72 173z"/>
+          </svg>
+          <span>Tempo</span>
+        </button>
+        <nav class="desktop-nav" aria-label="Main">
+          <button data-action="overview"><span data-icon="LayoutDashboard"></span>Overview</button>
+          <button data-action="plan"><span data-icon="Dumbbell"></span>Workouts</button>
+          <button data-action="schedule"><span data-icon="CalendarDays"></span>Schedule</button>
+          <button data-action="history"><span data-icon="History"></span>History</button>
+        </nav>
+        <div class="tools">
+          <button class="icon-btn preferences" data-action="settings" aria-label="Settings" title="Settings"><span data-icon="Settings"></span></button>
+          <button class="primary add-btn" data-action="log"><span data-icon="Plus"></span>Log workout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap" id="main">
+      <noscript>Enable JavaScript to use Tempo.</noscript>
+    </main>
+
+    <nav class="mobile-nav" aria-label="Main">
+      <button data-action="overview"><span data-icon="LayoutDashboard"></span>Overview</button>
+      <button data-action="log" class="primary add-btn"><span data-icon="Plus"></span>Log workout</button>
+      <button data-action="plan"><span data-icon="Dumbbell"></span>Workouts</button>
+      <button data-action="schedule"><span data-icon="CalendarDays"></span>Schedule</button>
+      <button data-action="history"><span data-icon="History"></span>History</button>
+    </nav>
+    <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+    <dialog id="confirmation" aria-labelledby="confirmation-title"></dialog>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
